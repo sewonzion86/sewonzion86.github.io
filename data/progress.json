@@ -1,0 +1,326 @@
+[
+ {
+  "number": 6,
+  "title": "Measure the 12,000 RPM speed line and compare it with the prediction",
+  "state": "open",
+  "html_url": "https://github.com/sewonzion86/compressor-test-rig/issues/6",
+  "repository_url": "https://api.github.com/repos/sewonzion86/compressor-test-rig",
+  "milestone": {
+   "number": 1,
+   "title": "First run of the rig",
+   "html_url": "https://github.com/sewonzion86/compressor-test-rig/milestone/1"
+  }
+ },
+ {
+  "number": 5,
+  "title": "Balance the impeller and spin it up behind a shield",
+  "state": "open",
+  "html_url": "https://github.com/sewonzion86/compressor-test-rig/issues/5",
+  "repository_url": "https://api.github.com/repos/sewonzion86/compressor-test-rig",
+  "milestone": {
+   "number": 1,
+   "title": "First run of the rig",
+   "html_url": "https://github.com/sewonzion86/compressor-test-rig/milestone/1"
+  }
+ },
+ {
+  "number": 4,
+  "title": "Print the parts with the new stator",
+  "state": "open",
+  "html_url": "https://github.com/sewonzion86/compressor-test-rig/issues/4",
+  "repository_url": "https://api.github.com/repos/sewonzion86/compressor-test-rig",
+  "milestone": {
+   "number": 1,
+   "title": "First run of the rig",
+   "html_url": "https://github.com/sewonzion86/compressor-test-rig/milestone/1"
+  }
+ },
+ {
+  "number": 3,
+  "title": "Prove that the speed sensor counts one pulse per turn",
+  "state": "open",
+  "html_url": "https://github.com/sewonzion86/compressor-test-rig/issues/3",
+  "repository_url": "https://api.github.com/repos/sewonzion86/compressor-test-rig",
+  "milestone": {
+   "number": 1,
+   "title": "First run of the rig",
+   "html_url": "https://github.com/sewonzion86/compressor-test-rig/milestone/1"
+  }
+ },
+ {
+  "number": 2,
+  "title": "Finish the pressure sensor check with a water manometer",
+  "state": "open",
+  "html_url": "https://github.com/sewonzion86/compressor-test-rig/issues/2",
+  "repository_url": "https://api.github.com/repos/sewonzion86/compressor-test-rig",
+  "milestone": {
+   "number": 1,
+   "title": "First run of the rig",
+   "html_url": "https://github.com/sewonzion86/compressor-test-rig/milestone/1"
+  }
+ },
+ {
+  "number": 1,
+  "title": "Redesign the first stator",
+  "state": "closed",
+  "html_url": "https://github.com/sewonzion86/compressor-test-rig/issues/1",
+  "repository_url": "https://api.github.com/repos/sewonzion86/compressor-test-rig",
+  "milestone": {
+   "number": 1,
+   "title": "First run of the rig",
+   "html_url": "https://github.com/sewonzion86/compressor-test-rig/milestone/1"
+  }
+ },
+ {
+  "number": 6,
+  "title": "Add a counterweight to the platform",
+  "state": "open",
+  "html_url": "https://github.com/sewonzion86/cold-gas-thruster-testbed/issues/6",
+  "repository_url": "https://api.github.com/repos/sewonzion86/cold-gas-thruster-testbed",
+  "milestone": {
+   "number": 1,
+   "title": "Ready to build",
+   "html_url": "https://github.com/sewonzion86/cold-gas-thruster-testbed/milestone/1"
+  }
+ },
+ {
+  "number": 5,
+  "title": "Make the plunger of the valve 2 mm longer",
+  "state": "open",
+  "html_url": "https://github.com/sewonzion86/cold-gas-thruster-testbed/issues/5",
+  "repository_url": "https://api.github.com/repos/sewonzion86/cold-gas-thruster-testbed",
+  "milestone": {
+   "number": 1,
+   "title": "Ready to build",
+   "html_url": "https://github.com/sewonzion86/cold-gas-thruster-testbed/milestone/1"
+  }
+ },
+ {
+  "number": 4,
+  "title": "Measure the moment of inertia of the finished platform",
+  "state": "open",
+  "html_url": "https://github.com/sewonzion86/cold-gas-thruster-testbed/issues/4",
+  "repository_url": "https://api.github.com/repos/sewonzion86/cold-gas-thruster-testbed",
+  "milestone": {
+   "number": 1,
+   "title": "Ready to build",
+   "html_url": "https://github.com/sewonzion86/cold-gas-thruster-testbed/milestone/1"
+  }
+ },
+ {
+  "number": 3,
+  "title": "Add the return spring of the valve to the CAD and to the current calculation",
+  "state": "open",
+  "html_url": "https://github.com/sewonzion86/cold-gas-thruster-testbed/issues/3",
+  "repository_url": "https://api.github.com/repos/sewonzion86/cold-gas-thruster-testbed",
+  "milestone": {
+   "number": 1,
+   "title": "Ready to build",
+   "html_url": "https://github.com/sewonzion86/cold-gas-thruster-testbed/milestone/1"
+  }
+ },
+ {
+  "number": 2,
+  "title": "Draw a second nozzle for tests in air",
+  "state": "open",
+  "html_url": "https://github.com/sewonzion86/cold-gas-thruster-testbed/issues/2",
+  "repository_url": "https://api.github.com/repos/sewonzion86/cold-gas-thruster-testbed",
+  "milestone": {
+   "number": 1,
+   "title": "Ready to build",
+   "html_url": "https://github.com/sewonzion86/cold-gas-thruster-testbed/milestone/1"
+  }
+ },
+ {
+  "number": 1,
+  "title": "Make the plenum ten times smaller",
+  "state": "open",
+  "html_url": "https://github.com/sewonzion86/cold-gas-thruster-testbed/issues/1",
+  "repository_url": "https://api.github.com/repos/sewonzion86/cold-gas-thruster-testbed",
+  "milestone": {
+   "number": 1,
+   "title": "Ready to build",
+   "html_url": "https://github.com/sewonzion86/cold-gas-thruster-testbed/milestone/1"
+  }
+ },
+ {
+  "number": 2,
+  "title": "Remove the overlap of the actuators with their vanes",
+  "state": "open",
+  "html_url": "https://github.com/sewonzion86/aerotrim-pod/issues/2",
+  "repository_url": "https://api.github.com/repos/sewonzion86/aerotrim-pod",
+  "milestone": {
+   "number": 1,
+   "title": "Correct the CAD",
+   "html_url": "https://github.com/sewonzion86/aerotrim-pod/milestone/1"
+  }
+ },
+ {
+  "number": 1,
+  "title": "Turn the hinge pins of the left and right vanes sideways",
+  "state": "open",
+  "html_url": "https://github.com/sewonzion86/aerotrim-pod/issues/1",
+  "repository_url": "https://api.github.com/repos/sewonzion86/aerotrim-pod",
+  "milestone": {
+   "number": 1,
+   "title": "Correct the CAD",
+   "html_url": "https://github.com/sewonzion86/aerotrim-pod/milestone/1"
+  }
+ },
+ {
+  "number": 3,
+  "title": "Try smaller engines",
+  "state": "open",
+  "html_url": "https://github.com/sewonzion86/Titan-GNC-TVC/issues/3",
+  "repository_url": "https://api.github.com/repos/sewonzion86/Titan-GNC-TVC",
+  "milestone": {
+   "number": 1,
+   "title": "Better navigation",
+   "html_url": "https://github.com/sewonzion86/Titan-GNC-TVC/milestone/1"
+  }
+ },
+ {
+  "number": 2,
+  "title": "Replace the fixed gains by a Kalman filter",
+  "state": "open",
+  "html_url": "https://github.com/sewonzion86/Titan-GNC-TVC/issues/2",
+  "repository_url": "https://api.github.com/repos/sewonzion86/Titan-GNC-TVC",
+  "milestone": {
+   "number": 1,
+   "title": "Better navigation",
+   "html_url": "https://github.com/sewonzion86/Titan-GNC-TVC/milestone/1"
+  }
+ },
+ {
+  "number": 2,
+  "title": "Repeat one case with a detailed hydrogen mechanism",
+  "state": "open",
+  "html_url": "https://github.com/sewonzion86/scramjet-ramjet-cfd/issues/2",
+  "repository_url": "https://api.github.com/repos/sewonzion86/scramjet-ramjet-cfd",
+  "milestone": {
+   "number": 1,
+   "title": "Better numbers",
+   "html_url": "https://github.com/sewonzion86/scramjet-ramjet-cfd/milestone/1"
+  }
+ },
+ {
+  "number": 1,
+  "title": "Do a mesh study",
+  "state": "open",
+  "html_url": "https://github.com/sewonzion86/scramjet-ramjet-cfd/issues/1",
+  "repository_url": "https://api.github.com/repos/sewonzion86/scramjet-ramjet-cfd",
+  "milestone": {
+   "number": 1,
+   "title": "Better numbers",
+   "html_url": "https://github.com/sewonzion86/scramjet-ramjet-cfd/milestone/1"
+  }
+ },
+ {
+  "number": 3,
+  "title": "Check the flicker with a camera at 240 frames per second",
+  "state": "open",
+  "html_url": "https://github.com/sewonzion86/candle-flame-experiment/issues/3",
+  "repository_url": "https://api.github.com/repos/sewonzion86/candle-flame-experiment",
+  "milestone": {
+   "number": 1,
+   "title": "Second experiment",
+   "html_url": "https://github.com/sewonzion86/candle-flame-experiment/milestone/1"
+  }
+ },
+ {
+  "number": 2,
+  "title": "Use a wider candle of known diameter",
+  "state": "open",
+  "html_url": "https://github.com/sewonzion86/candle-flame-experiment/issues/2",
+  "repository_url": "https://api.github.com/repos/sewonzion86/candle-flame-experiment",
+  "milestone": {
+   "number": 1,
+   "title": "Second experiment",
+   "html_url": "https://github.com/sewonzion86/candle-flame-experiment/milestone/1"
+  }
+ },
+ {
+  "number": 1,
+  "title": "Put the sensor on a stand behind a filter",
+  "state": "open",
+  "html_url": "https://github.com/sewonzion86/candle-flame-experiment/issues/1",
+  "repository_url": "https://api.github.com/repos/sewonzion86/candle-flame-experiment",
+  "milestone": {
+   "number": 1,
+   "title": "Second experiment",
+   "html_url": "https://github.com/sewonzion86/candle-flame-experiment/milestone/1"
+  }
+ },
+ {
+  "number": 2,
+  "title": "Add drag of the body and the rotors",
+  "state": "open",
+  "html_url": "https://github.com/sewonzion86/multirotor-flight-dynamics/issues/2",
+  "repository_url": "https://api.github.com/repos/sewonzion86/multirotor-flight-dynamics",
+  "milestone": {
+   "number": 1,
+   "title": "Closer to a real drone",
+   "html_url": "https://github.com/sewonzion86/multirotor-flight-dynamics/milestone/1"
+  }
+ },
+ {
+  "number": 1,
+  "title": "Let the motors need time to change their speed",
+  "state": "open",
+  "html_url": "https://github.com/sewonzion86/multirotor-flight-dynamics/issues/1",
+  "repository_url": "https://api.github.com/repos/sewonzion86/multirotor-flight-dynamics",
+  "milestone": {
+   "number": 1,
+   "title": "Closer to a real drone",
+   "html_url": "https://github.com/sewonzion86/multirotor-flight-dynamics/milestone/1"
+  }
+ },
+ {
+  "number": 1,
+  "title": "Calculate the duct in three dimensions with compressible flow",
+  "state": "open",
+  "html_url": "https://github.com/sewonzion86/s-duct-inlet/issues/1",
+  "repository_url": "https://api.github.com/repos/sewonzion86/s-duct-inlet",
+  "milestone": {
+   "number": 1,
+   "title": "The third dimension",
+   "html_url": "https://github.com/sewonzion86/s-duct-inlet/milestone/1"
+  }
+ },
+ {
+  "number": 1,
+  "title": "Replace the assumed thrust curve by a measured one",
+  "state": "open",
+  "html_url": "https://github.com/sewonzion86/Mini-Rocket-TVC-Recovery/issues/1",
+  "repository_url": "https://api.github.com/repos/sewonzion86/Mini-Rocket-TVC-Recovery",
+  "milestone": {
+   "number": 1,
+   "title": "Towards a real flight",
+   "html_url": "https://github.com/sewonzion86/Mini-Rocket-TVC-Recovery/milestone/1"
+  }
+ },
+ {
+  "number": 2,
+  "title": "Add a candle that flickers with its real frequency",
+  "state": "open",
+  "html_url": "https://github.com/sewonzion86/sewonzion86.github.io/issues/2",
+  "repository_url": "https://api.github.com/repos/sewonzion86/sewonzion86.github.io",
+  "milestone": {
+   "number": 1,
+   "title": "More things to play with",
+   "html_url": "https://github.com/sewonzion86/sewonzion86.github.io/milestone/1"
+  }
+ },
+ {
+  "number": 1,
+  "title": "Add the spacecraft that notices a stuck engine",
+  "state": "open",
+  "html_url": "https://github.com/sewonzion86/sewonzion86.github.io/issues/1",
+  "repository_url": "https://api.github.com/repos/sewonzion86/sewonzion86.github.io",
+  "milestone": {
+   "number": 1,
+   "title": "More things to play with",
+   "html_url": "https://github.com/sewonzion86/sewonzion86.github.io/milestone/1"
+  }
+ }
+]
