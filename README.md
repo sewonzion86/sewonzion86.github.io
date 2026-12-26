@@ -25,6 +25,7 @@ Fly the lander on the page and press "Put me on the score board". This opens an 
 | Place | Pilot | Touchdown | Points |
 |---:|---|---:|---:|
 | 1 | My autopilot | 1.0 m/s | 825 |
+| 2 | [sewonzion86](https://github.com/sewonzion86) | 1.0 m/s | 810 |
 <!-- end -->
 
 ## Is the physics real?
