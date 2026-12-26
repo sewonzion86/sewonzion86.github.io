@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sewon Zion S: rockets, inlets and flying machines you can play with</title>
+<meta name="description" content="Land on Titan, launch a rocket, draw in a supersonic wind tunnel and take machines apart. Engineering projects by Sewon Zion S, running live in the browser.">
+<meta property="og:title" content="Land on Titan yourself">
+<meta property="og:description" content="Engineering projects by Sewon Zion S that you can fly, bend and take apart in the browser.">
+<meta property="og:image" content="https://sewonzion86.github.io/images/share.jpg">
+<meta property="og:url" content="https://sewonzion86.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#7a4313">
+<link rel="icon" href="images/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/barlow-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<section class="titan" id="titan">
+  <canvas aria-label="A lander above the surface of Titan"></canvas>
+  <header><span>Sewon Zion S</span><nav><a href="#projects">Projects</a><a href="https://github.com/sewonzion86">GitHub</a></nav></header>
+  <div class="intro">
+    <h1>Land on Titan</h1>
+    <p>I build rockets, inlets and flying machines. On this page you can fly them yourself.</p>
+    <div class="row"><button class="main" data-go="play">Fly the lander</button><button data-go="auto">Watch my autopilot</button></div>
+    <small>350 m up, 80 m from the pad. Touch down below 2 m/s.</small>
+  </div>
+  <dl class="readout" hidden><dt>Height</dt><dd data-height></dd><dt>Falling</dt><dd data-down></dd><dt>Sideways</dt><dd data-side></dd><dt>Pad</dt><dd data-pad></dd></dl>
+  <div class="pads" hidden><button class="fail">Stop one of the four engines</button><button data-key="left">Lean left</button><button data-key="right">Lean right</button><button data-key="thrust">Thrust</button><small>The arrow keys work too. E stops an engine.</small></div>
+  <div class="result" hidden role="status"><h2></h2><p></p><table><tbody></tbody></table><div class="row"><button class="main" data-go="play">Fly again</button><a class="button" data-post target="_blank" rel="noopener">Put me on the score board</a><button data-go="auto">Watch the autopilot</button></div></div>
+</section>
+
+<main>
+<section class="stage" id="rocket">
+  <div class="say">
+    <h2>Launch a rocket without steering</h2>
+    <p>This 0.41 kg rocket steers by swivelling its motor. The motor is mounted slightly crooked, as in real life. Switch the steering off and see what that does.</p>
+  </div>
+  <div class="scene"><canvas aria-label="Flight path of the rocket"></canvas></div>
+  <div class="controls">
+    <div class="row"><button name="control" value="on" aria-pressed="true">Steering on</button><button name="control" value="off" aria-pressed="false">Steering off</button></div>
+    <label class="slide">Wind<output></output><input type="range" name="wind" min="0" max="10" value="3" step="1"></label>
+    <label class="slide">Crooked motor<output></output><input type="range" name="crooked" min="0" max="3" value="0.3" step="0.1"></label>
+    <button class="main" data-launch>Launch</button>
+    <dl class="facts"><dt>Highest point</dt><dd data-top>not flown yet</dd><dt>Lean when the motor stops</dt><dd data-lean>not flown yet</dd><dt>Landing</dt><dd data-land>not flown yet</dd></dl>
+    <p><a href="https://github.com/sewonzion86/Mini-Rocket-TVC-Recovery">See the full 6-axis simulation</a></p>
+  </div>
+</section>
+
+<section class="stage" id="tunnel">
+  <div class="say">
+    <h2>Draw in a supersonic wind tunnel</h2>
+    <p>This is a real flow solver, running in your browser right now. Draw anything into the flow and watch the shock waves form.</p>
+  </div>
+  <div class="scene draw"><canvas aria-label="Wind tunnel, draw to add a solid shape"></canvas><div class="key"><span>0</span><i style="background:linear-gradient(90deg,#30123b,#4662d7 14%,#35abf8 28%,#1be5b5 42%,#74fe5d 56%,#c9ef34 70%,#fbb938 82%,#f56918 92%)"></i><span>Mach <span data-max>5.0</span></span></div><div class="hint"></div></div>
+  <div class="controls">
+    <div class="row"><button name="shape" value="inlet">My Mach 5 inlet</button><button name="shape" value="wedge">Wedge</button><button name="shape" value="disc">Ball</button><button name="shape" value="diamond">Diamond wing</button><button name="shape" value="own">Empty, I draw</button></div>
+    <label class="slide">Speed of the air<output></output><input type="range" name="mach" min="1.5" max="6" value="5" step="0.1"></label>
+    <div class="row"><button name="view" value="mach">Mach number</button><button name="view" value="photo">Shadow photo</button><button data-restart>Start the flow again</button></div>
+    <p>Slow the inlet down to Mach 3. The shock waves move in front of the lip, and air spills past the engine.</p>
+    <p><a href="https://github.com/sewonzion86/mach5-inlet">See how I checked the inlet</a></p>
+  </div>
+</section>
+
+<section class="stage" id="airfoil">
+  <div class="say">
+    <h2>Bend a wing</h2>
+    <p>Blue air pulls, red air pushes. Change the shape and see where the lift comes from.</p>
+  </div>
+  <div class="scene"><canvas aria-label="Air pressure and flow around the wing"></canvas></div>
+  <div class="controls">
+    <label class="slide">Angle to the wind<output></output><input type="range" name="a" min="-8" max="14" value="4" step="1"></label>
+    <label class="slide">Bend<output></output><input type="range" name="m" min="0" max="8" value="2" step="1"></label>
+    <label class="slide">Where it bends most<output></output><input type="range" name="p" min="2" max="7" value="4" step="1"></label>
+    <label class="slide">Thickness<output></output><input type="range" name="t" min="5" max="24" value="12" step="1"></label>
+    <dl class="facts"><dt>Name of this wing</dt><dd data-name></dd><dt>Lift coefficient</dt><dd data-cl></dd><dt>Fastest air</dt><dd data-cp></dd></dl>
+    <p data-note hidden>A real wing would soon stall at this angle. This method has no friction, so it cannot show that.</p>
+    <p><a href="https://github.com/sewonzion86/airfoil-panel-method">See the method and its tests</a></p>
+  </div>
+</section>
+
+<section class="stage" id="quad">
+  <div class="say">
+    <h2>Send the quadcopter somewhere</h2>
+    <p>Tap the floor and it flies there. The orange bars show how hard each motor pulls. Then give it a push.</p>
+  </div>
+  <div class="scene"><canvas aria-label="Quadcopter above a floor, tap to send it to a point"></canvas><div class="hint">Tap the floor</div></div>
+  <div class="controls">
+    <label class="slide">Height<output></output><input type="range" name="height" min="0.4" max="2.6" value="1.2" step="0.1"></label>
+    <div class="row"><button class="main" data-poke>Push it</button><button data-yaw>Turn a quarter</button></div>
+    <p><a href="https://github.com/sewonzion86/multirotor-flight-dynamics">See the Simulink and Python models</a></p>
+  </div>
+</section>
+
+<section class="stage" id="cad">
+  <div class="say">
+    <h2>Take my machines apart</h2>
+    <p>These are my CAD models. Pull the parts away from each other, or cut the machine open.</p>
+  </div>
+  <div class="scene"><div class="hint">Loading the parts</div></div>
+  <div class="controls">
+    <div class="row"><button name="model" value="ball-valve">Ball valve</button><button name="model" value="gate-valve">Gate valve</button><button name="model" value="butterfly-valve">Butterfly valve</button><button name="model" value="pump">Pump</button><button name="model" value="quadcopter">Quadcopter</button><button name="model" value="hopper">Fan hopper</button><button name="model" value="radiator">Fold-out radiator</button></div>
+    <label class="slide">Take apart<output></output><input type="range" name="apart" min="0" max="100" value="0" step="1"></label>
+    <label class="slide">Cut open<output></output><input type="range" name="cut" min="0" max="100" value="0" step="1"></label>
+    <dl class="facts"><dt>Parts</dt><dd data-parts></dd><dt>Size</dt><dd data-size></dd></dl>
+    <p><a href="https://github.com/sewonzion86/cad-models">Download the CAD files</a></p>
+  </div>
+</section>
+
+<section class="plain two" id="progress">
+  <div>
+    <h2>What I am working on</h2>
+    <p style="margin-top:14px;color:var(--soft)">Live from my GitHub issues. Open one to see the details or to give me advice.</p>
+    <div id="goals" style="margin-top:22px"><p><a href="https://github.com/issues?q=is%3Aissue+user%3Asewonzion86+label%3A%22next+step%22">See the open steps on GitHub</a></p></div>
+  </div>
+  <div>
+    <h2>Titan score board</h2>
+    <p style="margin-top:14px;color:var(--soft)">After a landing, press “Put me on the score board”. GitHub flies your landing again before it counts.</p>
+    <table class="board" id="board"><thead><tr><th>Place</th><th>Pilot</th><th>Touchdown</th><th>Points</th></tr></thead><tbody></tbody></table>
+    <p style="margin-top:22px"><a href="https://github.com/sewonzion86/sewonzion86.github.io/issues/new/choose">Send an idea or report a problem</a></p>
+  </div>
+</section>
+
+<section class="plain" id="projects">
+  <h2>All 20 projects</h2>
+  <p>Each one has its code, its files and an honest list of what it cannot do.</p>
+  <ul class="works">
+      <li><a href="https://github.com/sewonzion86/compressor-test-rig"><img src="images/compressor-test-rig.webp" alt="" loading="lazy" width="640" height="427"><h3>Desktop compressor test rig</h3><p>A 72 mm compressor with its own instruments, for about ₹10,600.</p></a></li>
+      <li><a href="https://github.com/sewonzion86/scramjet-ramjet-cfd"><img src="images/scramjet-ramjet-cfd.webp" alt="" loading="lazy" width="640" height="427"><h3>Hydrogen scramjet and ramjet</h3><p>Complete engines at Mach 2, 4 and 5.</p></a></li>
+      <li><a href="https://github.com/sewonzion86/cold-gas-thruster-testbed"><img src="images/cold-gas-thruster-testbed.webp" alt="" loading="lazy" width="640" height="427"><h3>Cold-gas thruster testbed</h3><p>A small thruster on a platform that floats on air.</p></a></li>
+      <li><a href="https://github.com/sewonzion86/bell-nozzle"><img src="images/bell-nozzle.webp" alt="" loading="lazy" width="640" height="427"><h3>Bell nozzle</h3><p>What a wall drawn by eye costs: 14% of the ideal thrust.</p></a></li>
+      <li><a href="https://github.com/sewonzion86/propulsion-calculators"><img src="images/propulsion-calculators.webp" alt="" loading="lazy" width="640" height="427"><h3>Propulsion and stress calculators</h3><p>Thrust, blade stress, creep life and wall stress in one line each, tested against exact solutions.</p></a></li>
+      <li><a href="https://github.com/sewonzion86/mach5-inlet"><img src="images/mach5-inlet.webp" alt="" loading="lazy" width="640" height="427"><h3>Three-ramp inlet at Mach 5</h3><p>Rebuilds a published inlet and shows when it stops working.</p></a></li>
+      <li><a href="https://github.com/sewonzion86/s-duct-inlet"><img src="images/s-duct-inlet.webp" alt="" loading="lazy" width="640" height="427"><h3>S-shaped inlet</h3><p>How much pressure an engine loses when it takes in the slow air next to the skin: about a fifth.</p></a></li>
+      <li><a href="https://github.com/sewonzion86/f1-front-wing"><img src="images/f1-front-wing.webp" alt="" loading="lazy" width="640" height="427"><h3>Formula 1 front wing</h3><p>What the second and the third wing element add, close to a moving road.</p></a></li>
+      <li><a href="https://github.com/sewonzion86/f1-full-car"><img src="images/f1-full-car.webp" alt="" loading="lazy" width="640" height="427"><h3>Complete Formula 1 car</h3><p>From a display model to forces and flow pictures with two million cells: 1,573 N of downforce at 180 km/h.</p></a></li>
+      <li><a href="https://github.com/sewonzion86/airfoil-panel-method"><img src="images/airfoil-panel-method.webp" alt="" loading="lazy" width="640" height="427"><h3>Airfoil panel method</h3><p>Lift, pressure and boundary layer of any four-digit NACA section, from its shape alone.</p></a></li>
+      <li><a href="https://github.com/sewonzion86/mach2-research-aircraft"><img src="images/mach2-research-aircraft.webp" alt="" loading="lazy" width="640" height="427"><h3>SSU-1, a Mach 2 research aircraft</h3><p>Sizing and CAD of a 6 m aircraft without a pilot that cruises at 20 km.</p></a></li>
+      <li><a href="https://github.com/sewonzion86/Titan-GNC-TVC"><img src="images/Titan-GNC-TVC.webp" alt="" loading="lazy" width="640" height="427"><h3>Landing on Titan</h3><p>A lander that steers with its engines.</p></a></li>
+      <li><a href="https://github.com/sewonzion86/Mini-Rocket-TVC-Recovery"><img src="images/Mini-Rocket-TVC-Recovery.webp" alt="" loading="lazy" width="640" height="427"><h3>Mini rocket</h3><p>A model rocket that steers by swivelling its motor, from the pad to the parachute landing.</p></a></li>
+      <li><a href="https://github.com/sewonzion86/multirotor-flight-dynamics"><img src="images/multirotor-flight-dynamics.webp" alt="" loading="lazy" width="640" height="427"><h3>Quadcopter and hexacopter</h3><p>Full flight model in Simulink.</p></a></li>
+      <li><a href="https://github.com/sewonzion86/fault-tolerant-attitude-control"><img src="images/fault-tolerant-attitude-control.webp" alt="" loading="lazy" width="640" height="427"><h3>Fault-tolerant attitude control</h3><p>A spacecraft that notices a stuck engine or a wrong star tracker by itself.</p></a></li>
+      <li><a href="https://github.com/sewonzion86/spacecraft-attitude-lab"><img src="images/spacecraft-attitude-lab.webp" alt="" loading="lazy" width="640" height="427"><h3>Attitude lab</h3><p>Two controllers and a navigation filter, each checked against an exact solution.</p></a></li>
+      <li><a href="https://github.com/sewonzion86/aerotrim-pod"><img src="images/aerotrim-pod.webp" alt="" loading="lazy" width="640" height="427"><h3>AeroTrim pod</h3><p>Small vanes that steer a satellite with the last traces of air.</p></a></li>
+      <li><a href="https://github.com/sewonzion86/motorcycle-frame"><img src="images/motorcycle-frame.webp" alt="" loading="lazy" width="640" height="427"><h3>Motorcycle frame</h3><p>A steel trellis frame with its own finite-element program, checked against CalculiX.</p></a></li>
+      <li><a href="https://github.com/sewonzion86/cad-models"><img src="images/cad-models.webp" alt="" loading="lazy" width="640" height="427"><h3>CAD models</h3><p>Pump, valves, quadcopter, gearbox, rocket engine, turbofan, hopper and radiator, with STEP files and 3D views.</p></a></li>
+      <li><a href="https://github.com/sewonzion86/candle-flame-experiment"><img src="images/candle-flame-experiment.webp" alt="" loading="lazy" width="640" height="427"><h3>Candle experiment</h3><p>Does a candle flicker at a fixed rate? A small experiment with my own recordings, and an honest no.</p></a></li>
+  </ul>
+</section>
+</main>
+
+<footer>
+  <h2>Talk to me</h2>
+  <p>Third-year aeronautical engineering student in Coimbatore, India. I would like to work on engines and rockets.</p>
+  <p><a href="mailto:sewonzion86@gmail.com">sewonzion86@gmail.com</a>, <a href="https://www.linkedin.com/in/sewon-zion-2a2751406">LinkedIn</a>, <a href="https://github.com/sewonzion86">GitHub</a>, <a href="https://github.com/sewonzion86/sewonzion86.github.io">code of this page</a></p>
+</footer>
+<script type="module" src="app/titan.js"></script>
+<script type="module" src="app/rocket.js"></script>
+<script type="module" src="app/tunnel.js"></script>
+<script type="module" src="app/airfoil.js"></script>
+<script type="module" src="app/quad.js"></script>
+<script type="module" src="app/cad.js"></script>
+<script type="module" src="app/github.js"></script>
+</body>
+</html>

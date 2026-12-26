@@ -1,0 +1,15 @@
+name: Titan landing
+description: Put your landing on the score board
+title: "Landing"
+labels: [landing]
+body:
+  - type: markdown
+    attributes:
+      value: Press "Create". GitHub flies your landing again and answers within a minute.
+  - type: textarea
+    id: code
+    attributes:
+      label: Flight code
+      description: The page fills this in. It holds every push of the controls.
+    validations:
+      required: true
