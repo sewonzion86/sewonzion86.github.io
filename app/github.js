@@ -30,7 +30,8 @@ async function progress() {
 
 async function board() {
   try {
-    const rows = await (await fetch("data/leaderboard.json")).json();
+    const get = async url => { const r = await fetch(url, { cache: "no-cache" }); if (!r.ok) throw new Error(r.status); return r.json(); };
+    const rows = await get("https://raw.githubusercontent.com/sewonzion86/sewonzion86.github.io/main/data/leaderboard.json").catch(() => get("data/leaderboard.json"));
     if (!rows.length) return;
     $("#board tbody").replaceChildren(...rows.slice(0, 10).map((r, i) => {
       const tr = el("tr", null), who = el("td", null);
