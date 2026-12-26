@@ -5,7 +5,6 @@ on:
 permissions:
   contents: write
   issues: write
-concurrency: score-board
 jobs:
   fly:
     if: contains(github.event.issue.labels.*.name, 'landing')
@@ -21,18 +20,25 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Fly the landing again
+      - name: Fly the landing again and save the score board
         env:
           PILOT: ${{ github.event.issue.user.login }}
           CODE: ${{ github.event.issue.body }}
-        run: node tools/score.mjs
-      - name: Save the score board
         run: |
-          mv answer.md "$RUNNER_TEMP/answer.md"
           git config user.name "score board"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/leaderboard.json README.md
-          git diff --cached --quiet || (git commit -m "New landing on the score board" && git push)
+          for try in $(seq 20); do
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            node tools/score.mjs
+            mv answer.md "$RUNNER_TEMP/answer.md"
+            git add data/leaderboard.json data/flights.json README.md
+            git diff --cached --quiet && exit 0
+            git commit -q -m "New landing on the score board"
+            git push -q origin HEAD:main && exit 0
+            sleep $((RANDOM % 4 + 1))
+          done
+          exit 1
       - name: Answer the pilot
         run: |
           gh issue comment "$NUMBER" --body-file "$RUNNER_TEMP/answer.md"

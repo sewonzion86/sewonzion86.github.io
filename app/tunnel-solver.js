@@ -1,5 +1,53 @@
 const G = 1.4, G1 = 0.4;
 
+function slopes(a, X, Y, open, nx) {
+  for (let k = 0; k < a.length; k++) {
+    const o = open[k];
+    let x = 0, y = 0;
+    if (o & 1) { const m = a[k] - a[k - 1], n = a[k + 1] - a[k]; if (m * n > 0) x = 2 * m * n / (m + n) * 0.5; }
+    if (o & 2) { const m = a[k] - a[k - nx], n = a[k + nx] - a[k]; if (m * n > 0) y = 2 * m * n / (m + n) * 0.5; }
+    X[k] = x; Y[k] = y;
+  }
+}
+
+function sweep(tunnel, up) {
+  const { nx, ny, solid, mach, wx, wy, r, u, v, p } = tunnel, [r1, u1, v1, p1] = tunnel.half, [rs, us, vs, ps] = up ? tunnel.sy : tunnel.sx, [d0, du, dv, d3] = tunnel.d;
+  const n = up ? v : u, n1 = up ? v1 : u1, ns = up ? vs : us, dn = up ? dv : du, wn = up ? wy : wx;
+  const s = up ? u : v, s1 = up ? u1 : v1, ss = up ? us : vs, dt = up ? du : dv, wt = up ? wx : wy;
+  const gap = up ? nx : 1, side = up ? 2 : 0, rows = up ? ny + 1 : ny, columns = up ? nx : nx + 1;
+  for (let j = 0; j < rows; j++) for (let i = 0; i < columns; i++) {
+    const b = j * nx + i, a = b - gap, first = up ? j === 0 : i === 0, last = up ? j === ny : i === nx;
+    const sa = !first && solid[a] === 1, sb = !last && solid[b] === 1;
+    if ((sa || first) && (sb || last) || sa && sb) continue;
+    let rl = 1, nl = mach, sl = 0, pl = 1 / G, rr = 0, nr = 0, sr = 0, pr = 0, f0, f1, f2, f3;
+    if (!last && !sb) { rr = Math.max(r[b] + r1[b] - rs[b], 0.02); nr = n[b] + n1[b] - ns[b]; sr = s[b] + s1[b] - ss[b]; pr = Math.max(p[b] + p1[b] - ps[b], 0.01); }
+    if (!first) { if (!sa) { rl = Math.max(r[a] + r1[a] + rs[a], 0.02); nl = n[a] + n1[a] + ns[a]; sl = s[a] + s1[a] + ss[a]; pl = Math.max(p[a] + p1[a] + ps[a], 0.01); } }
+    else if (up) { rl = rr; nl = nr; sl = sr; pl = pr; }
+    if (last) { rr = rl; nr = nl; sr = sl; pr = pl; }
+    if (sa || sb) {
+      const k = 4 * (sa ? a : b) + side + (sa ? 1 : 0), R = sa ? rr : rl, N = sa ? nr : nl, S = sa ? sr : sl, P = sa ? pr : pl;
+      const q = N * wn[k] + S * wt[k], c = Math.sqrt(G * P / R);
+      const pw = q > 0 ? P + R * q * (0.6 * q + Math.sqrt(0.36 * q * q + c * c)) : P * Math.max(1 + 0.2 * q / c, 0.05) ** 7;
+      const g = N - q * wn[k], t = S - q * wt[k];
+      f0 = R * g; f1 = f0 * g + pw; f2 = f0 * t; f3 = g * (pw / G1 + pw + 0.5 * R * (g * g + t * t));
+    } else {
+      const cl = Math.sqrt(G * pl / rl), cr = Math.sqrt(G * pr / rr), lo = Math.min(nl - cl, nr - cr), hi = Math.max(nl + cl, nr + cr);
+      const el = pl / G1 + 0.5 * rl * (nl * nl + sl * sl), er = pr / G1 + 0.5 * rr * (nr * nr + sr * sr);
+      if (lo >= 0) { f0 = rl * nl; f1 = rl * nl * nl + pl; f2 = rl * nl * sl; f3 = nl * (el + pl); }
+      else if (hi <= 0) { f0 = rr * nr; f1 = rr * nr * nr + pr; f2 = rr * nr * sr; f3 = nr * (er + pr); }
+      else {
+        const w = 1 / (hi - lo), both = lo * hi;
+        f0 = (hi * rl * nl - lo * rr * nr + both * (rr - rl)) * w;
+        f1 = (hi * (rl * nl * nl + pl) - lo * (rr * nr * nr + pr) + both * (rr * nr - rl * nl)) * w;
+        f2 = (hi * rl * nl * sl - lo * rr * nr * sr + both * (rr * sr - rl * sl)) * w;
+        f3 = (hi * nl * (el + pl) - lo * nr * (er + pr) + both * (er - el)) * w;
+      }
+    }
+    if (!first && !sa) { d0[a] -= f0; dn[a] -= f1; dt[a] -= f2; d3[a] -= f3; }
+    if (!last && !sb) { d0[b] += f0; dn[b] += f1; dt[b] += f2; d3[b] += f3; }
+  }
+}
+
 export class Tunnel {
   constructor(nx, ny, mach) {
     this.nx = nx; this.ny = ny;
@@ -8,7 +56,7 @@ export class Tunnel {
     this.d = [0, 1, 2, 3].map(() => new Float32Array(n));
     this.solid = new Uint8Array(n); this.wx = new Float32Array(4 * n); this.wy = new Float32Array(4 * n);
     this.sx = [0, 1, 2, 3].map(() => new Float32Array(n)); this.sy = [0, 1, 2, 3].map(() => new Float32Array(n));
-    this.f = new Float64Array(4); this.L = new Float64Array(4); this.R = new Float64Array(4);
+    this.half = [0, 1, 2, 3].map(() => new Float32Array(n)); this.open = new Uint8Array(n);
     this.reset(mach);
   }
 
@@ -55,88 +103,37 @@ export class Tunnel {
     }
   }
 
-  flux(L, R, f) {
-    const rl = L[0], ul = L[1], vl = L[2], pl = L[3], rr = R[0], ur = R[1], vr = R[2], pr = R[3];
-    const cl = Math.sqrt(G * pl / rl), cr = Math.sqrt(G * pr / rr);
-    const a = Math.min(ul - cl, ur - cr), b = Math.max(ul + cl, ur + cr);
-    const el = pl / G1 + 0.5 * rl * (ul * ul + vl * vl), er = pr / G1 + 0.5 * rr * (ur * ur + vr * vr);
-    if (a >= 0) { f[0] = rl * ul; f[1] = rl * ul * ul + pl; f[2] = rl * ul * vl; f[3] = ul * (el + pl); return; }
-    if (b <= 0) { f[0] = rr * ur; f[1] = rr * ur * ur + pr; f[2] = rr * ur * vr; f[3] = ur * (er + pr); return; }
-    const w = 1 / (b - a), ab = a * b;
-    f[0] = (b * rl * ul - a * rr * ur + ab * (rr - rl)) * w;
-    f[1] = (b * (rl * ul * ul + pl) - a * (rr * ur * ur + pr) + ab * (rr * ur - rl * ul)) * w;
-    f[2] = (b * rl * ul * vl - a * rr * ur * vr + ab * (rr * vr - rl * vl)) * w;
-    f[3] = (b * ul * (el + pl) - a * ur * (er + pr) + ab * (er - el)) * w;
-  }
-
   step(cfl = 0.42) {
-    const { nx, ny, r, u, v, p, d, solid, sx, sy, wx, wy, f, L, R } = this, q = [r, u, v, p];
+    const { nx, ny, r, u, v, p, d, solid, sx, sy, open } = this, count = r.length;
     let fast = 0;
-    for (let k = 0; k < r.length; k++) if (!solid[k]) { const s = Math.abs(u[k]) + Math.abs(v[k]) + 1.42 * Math.sqrt(G * p[k] / r[k]); if (s > fast) fast = s; }
-    const h = cfl * 1.4 / fast;
-    for (let c = 0; c < 4; c++) {
-      const a = q[c], X = sx[c], Y = sy[c];
-      d[c].fill(0);
-      for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
-        const k = j * nx + i;
-        X[k] = 0; Y[k] = 0;
-        if (solid[k]) continue;
-        if (i > 0 && i < nx - 1 && !solid[k - 1] && !solid[k + 1]) { const m = a[k] - a[k - 1], n = a[k + 1] - a[k]; if (m * n > 0) X[k] = 2 * m * n / (m + n) * 0.5; }
-        if (j > 0 && j < ny - 1 && !solid[k - nx] && !solid[k + nx]) { const m = a[k] - a[k - nx], n = a[k + nx] - a[k]; if (m * n > 0) Y[k] = 2 * m * n / (m + n) * 0.5; }
-      }
+    for (let k = 0; k < count; k++) if (!solid[k]) { const s = Math.abs(u[k]) + Math.abs(v[k]) + 1.42 * Math.sqrt(G * p[k] / r[k]); if (s > fast) fast = s; }
+    const h = cfl * 1.4 / fast, half = h / 2;
+    for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+      const k = j * nx + i;
+      open[k] = solid[k] ? 0 : (i > 0 && i < nx - 1 && !solid[k - 1] && !solid[k + 1] ? 1 : 0) + (j > 0 && j < ny - 1 && !solid[k - nx] && !solid[k + nx] ? 2 : 0);
     }
-    const half = h / 2;
-    const pred = this.pred || (this.pred = [0, 1, 2, 3].map(() => new Float32Array(nx * ny)));
-    for (let k = 0; k < r.length; k++) {
+    [r, u, v, p].forEach((a, c) => { d[c].fill(0); slopes(a, sx[c], sy[c], open, nx); });
+    const [r1, u1, v1, p1] = this.half, [rx, uX, vX, pX] = sx, [ry, uY, vY, pY] = sy, [d0, d1, d2, d3] = d;
+    for (let k = 0; k < count; k++) {
       if (solid[k]) continue;
-      const ux = 2 * sx[1][k], vx = 2 * sx[2][k], uy = 2 * sy[1][k], vy = 2 * sy[2][k], px = 2 * sx[3][k], py = 2 * sy[3][k], div = ux + vy;
-      pred[0][k] = -half * (u[k] * 2 * sx[0][k] + v[k] * 2 * sy[0][k] + r[k] * div);
-      pred[1][k] = -half * (u[k] * ux + v[k] * uy + px / r[k]);
-      pred[2][k] = -half * (u[k] * vx + v[k] * vy + py / r[k]);
-      pred[3][k] = -half * (u[k] * px + v[k] * py + G * p[k] * div);
+      const ux = 2 * uX[k], vx = 2 * vX[k], uy = 2 * uY[k], vy = 2 * vY[k], px = 2 * pX[k], py = 2 * pY[k], div = ux + vy;
+      r1[k] = -half * (u[k] * 2 * rx[k] + v[k] * 2 * ry[k] + r[k] * div);
+      u1[k] = -half * (u[k] * ux + v[k] * uy + px / r[k]);
+      v1[k] = -half * (u[k] * vx + v[k] * vy + py / r[k]);
+      p1[k] = -half * (u[k] * px + v[k] * py + G * p[k] * div);
     }
-    const load = (T, k, s, slope) => {
-      T[0] = Math.max(r[k] + pred[0][k] + s * slope[0][k], 0.02); T[1] = u[k] + pred[1][k] + s * slope[1][k];
-      T[2] = v[k] + pred[2][k] + s * slope[2][k]; T[3] = Math.max(p[k] + pred[3][k] + s * slope[3][k], 0.01);
-    };
-    const wall = (F, cell, vertical, up) => {
-      const k = 4 * cell + (vertical ? 2 : 0) + (up ? 1 : 0);
-      const n = F[1] * wx[k] + F[2] * wy[k], c = Math.sqrt(G * F[3] / F[0]);
-      const pw = n > 0 ? F[3] + F[0] * n * (0.6 * n + Math.sqrt(0.36 * n * n + c * c)) : F[3] * Math.max(1 + 0.2 * n / c, 0.05) ** 7;
-      const a = F[1] - n * wx[k], b = F[2] - n * wy[k], m = F[0] * (vertical ? b : a);
-      f[0] = m; f[1] = m * (vertical ? b : a) + pw; f[2] = m * (vertical ? a : b); f[3] = (vertical ? b : a) * (pw / G1 + pw + 0.5 * F[0] * (a * a + b * b));
-    };
-    const swap = T => { const t = T[1]; T[1] = T[2]; T[2] = t; };
-    for (let j = 0; j < ny; j++) for (let i = 0; i <= nx; i++) {
-      const b = j * nx + i, a = b - 1, sa = i > 0 && solid[a], sb = i < nx && solid[b];
-      if ((sa || i === 0) && (sb || i === nx) || (sa && sb)) continue;
-      if (i === 0) { L[0] = 1; L[1] = this.mach; L[2] = 0; L[3] = 1 / G; } else if (!sa) load(L, a, 1, sx);
-      if (i === nx) R.set(L); else if (!sb) load(R, b, -1, sx);
-      if (sa) wall(R, a, false, true); else if (sb) wall(L, b, false, false); else this.flux(L, R, f);
-      if (i > 0 && !sa) { d[0][a] -= f[0]; d[1][a] -= f[1]; d[2][a] -= f[2]; d[3][a] -= f[3]; }
-      if (i < nx && !sb) { d[0][b] += f[0]; d[1][b] += f[1]; d[2][b] += f[2]; d[3][b] += f[3]; }
-    }
-    for (let j = 0; j <= ny; j++) for (let i = 0; i < nx; i++) {
-      const b = j * nx + i, a = b - nx, sa = j > 0 && solid[a], sb = j < ny && solid[b];
-      if ((sa || j === 0) && (sb || j === ny) || (sa && sb)) continue;
-      if (j > 0 && !sa) load(L, a, 1, sy);
-      if (j < ny && !sb) load(R, b, -1, sy);
-      if (j === 0) L.set(R); if (j === ny) R.set(L);
-      if (sa) wall(R, a, true, true); else if (sb) wall(L, b, true, false); else { swap(L); swap(R); this.flux(L, R, f); }
-      if (j > 0 && !sa) { d[0][a] -= f[0]; d[2][a] -= f[1]; d[1][a] -= f[2]; d[3][a] -= f[3]; }
-      if (j < ny && !sb) { d[0][b] += f[0]; d[2][b] += f[1]; d[1][b] += f[2]; d[3][b] += f[3]; }
-    }
-    for (let k = 0; k < r.length; k++) {
+    sweep(this, false); sweep(this, true);
+    for (let k = 0; k < count; k++) {
       if (solid[k]) continue;
-      const r0 = r[k], e = p[k] / G1 + 0.5 * r0 * (u[k] * u[k] + v[k] * v[k]) + h * d[3][k];
-      const n = Math.max(r0 + h * d[0][k], 0.02), a = (r0 * u[k] + h * d[1][k]) / n, b = (r0 * v[k] + h * d[2][k]) / n;
+      const r0 = r[k], e = p[k] / G1 + 0.5 * r0 * (u[k] * u[k] + v[k] * v[k]) + h * d3[k];
+      const n = Math.max(r0 + h * d0[k], 0.02), a = (r0 * u[k] + h * d1[k]) / n, b = (r0 * v[k] + h * d2[k]) / n;
       r[k] = n; u[k] = a; v[k] = b; p[k] = Math.max((e - 0.5 * n * (a * a + b * b)) * G1, 0.01);
       if (!(p[k] < 1e4)) { r[k] = 1; u[k] = this.mach; v[k] = 0; p[k] = 1 / G; }
     }
     this.steps++;
   }
 
-  machAt(k) { return Math.hypot(this.u[k], this.v[k]) / Math.sqrt(G * this.p[k] / this.r[k]); }
+  machAt(k) { const u = this.u[k], v = this.v[k]; return Math.sqrt((u * u + v * v) * this.r[k] / (G * this.p[k])); }
 }
 
 export function polygons(list) {

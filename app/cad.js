@@ -1,4 +1,4 @@
-import { $, slider, choose } from "./stage.js";
+import { $, slider, choose, tone } from "./stage.js";
 
 const root = $("#cad"), holder = $(".scene", root), words = $(".hint", root);
 let begun = false;
@@ -25,13 +25,13 @@ async function begin() {
     view.setPixelRatio(Math.min(devicePixelRatio, 2)); view.localClippingEnabled = true;
     holder.prepend(view.domElement);
     const scene = new T.Scene(), eye = new T.PerspectiveCamera(32, 1, 0.1, 60), hold = new OrbitControls(eye, view.domElement);
-    scene.background = new T.Color("#dfe7ee");
+    scene.background = new T.Color(tone.tint);
     eye.position.set(3.1, 2.1, 3.6); hold.enableDamping = true; hold.enableZoom = false; hold.enablePan = false; hold.autoRotate = true; hold.autoRotateSpeed = 1.3;
     view.domElement.style.touchAction = "pan-y";
     view.domElement.addEventListener("pointerdown", () => { hold.autoRotate = false; });
-    scene.add(new T.HemisphereLight("#ffffff", "#8fa3b8", 1.9));
+    scene.add(new T.HemisphereLight("#ffffff", "#8f9fb8", 1.9));
     for (const [x, y, z, a] of [[4, 6, 3, 2.4], [-5, 2, -2, 1.1]]) { const l = new T.DirectionalLight("#ffffff", a); l.position.set(x, y, z); scene.add(l); }
-    const plane = new T.Plane(new T.Vector3(0, 0, -1), 2), tones = ["#8fa1b3", "#1747c4", "#c6cfd8", "#d8a23c", "#5a6b7f", "#c9371f", "#aebccb", "#2f7f8c"];
+    const plane = new T.Plane(new T.Vector3(0, 0, -1), 2), tones = ["#8f9eb3", tone.blue, "#c5cdd8", "#d8a23c", "#5a697f", tone.red, "#aebacb", "#2f7f8c"];
     let group = new T.Group(), parts = [], open = 0, depth = 1, token = 0;
     group.rotation.x = -Math.PI / 2; scene.add(group);
     const place = () => { for (const q of parts) q.mesh.position.copy(q.way).multiplyScalar(open); group.scale.setScalar(1 / (1 + open * 0.8)); plane.constant = depth; };

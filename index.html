@@ -5,13 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sewon Zion S: rockets, inlets and flying machines you can play with</title>
 <meta name="description" content="Land on Titan, launch a rocket, draw in a supersonic wind tunnel and take machines apart. Engineering projects by Sewon Zion S, running live in the browser.">
+<link rel="canonical" href="https://sewonzion86.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sewon Zion S">
 <meta property="og:title" content="Land on Titan yourself">
 <meta property="og:description" content="Engineering projects by Sewon Zion S that you can fly, bend and take apart in the browser.">
 <meta property="og:image" content="https://sewonzion86.github.io/images/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A lander above the orange hills of Titan, with the words Land on Titan">
 <meta property="og:url" content="https://sewonzion86.github.io/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#7a4313">
+<meta name="theme-color" content="#6a3a10">
 <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="images/icon-180.png">
 <link rel="preload" href="fonts/barlow-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
@@ -26,9 +33,9 @@
     <div class="row"><button class="main" data-go="play">Fly the lander</button><button data-go="auto">Watch my autopilot</button></div>
     <small>350 m up, 80 m from the pad. Touch down below 2 m/s.</small>
   </div>
-  <dl class="readout" hidden><dt>Height</dt><dd data-height></dd><dt>Falling</dt><dd data-down></dd><dt>Sideways</dt><dd data-side></dd><dt>Pad</dt><dd data-pad></dd></dl>
-  <div class="pads" hidden><button class="fail">Stop one of the four engines</button><button data-key="left">Lean left</button><button data-key="right">Lean right</button><button data-key="thrust">Thrust</button><small>The arrow keys work too. E stops an engine.</small></div>
-  <div class="result" hidden role="status"><h2></h2><p></p><table><tbody></tbody></table><div class="row"><button class="main" data-go="play">Fly again</button><a class="button" data-post target="_blank" rel="noopener">Put me on the score board</a><button data-go="auto">Watch the autopilot</button></div></div>
+  <div class="readout" hidden><dl><dt>Height</dt><dd data-height></dd><dt>Falling</dt><dd data-down></dd><dt>Sideways</dt><dd data-side></dd><dt>Pad</dt><dd data-pad></dd></dl><p class="alert" role="status"></p></div>
+  <div class="pads" hidden><button class="fail">Stop one engine</button><button data-key="left">Lean left</button><button data-key="right">Lean right</button><button data-key="thrust">Thrust</button><small>The arrow keys work too. E stops an engine.</small></div>
+  <div class="result" hidden role="status" tabindex="-1"><h2></h2><p></p><table><tbody></tbody></table><div class="row"><button class="main" data-go="play">Fly again</button><a class="button" data-post target="_blank" rel="noopener">Put me on the score board</a><button data-go="auto">Watch the autopilot</button></div></div>
 </section>
 
 <main>
@@ -43,7 +50,7 @@
     <label class="slide">Wind<output></output><input type="range" name="wind" min="0" max="10" value="3" step="1"></label>
     <label class="slide">Crooked motor<output></output><input type="range" name="crooked" min="0" max="3" value="0.3" step="0.1"></label>
     <button class="main" data-launch>Launch</button>
-    <dl class="facts"><dt>Highest point</dt><dd data-top>not flown yet</dd><dt>Lean when the motor stops</dt><dd data-lean>not flown yet</dd><dt>Landing</dt><dd data-land>not flown yet</dd></dl>
+    <dl class="facts"><dt>Highest point</dt><dd data-top>not yet</dd><dt>Lean when the motor stops</dt><dd data-lean>not yet</dd><dt>Landing</dt><dd data-land>not yet</dd></dl>
     <p><a href="https://github.com/sewonzion86/Mini-Rocket-TVC-Recovery">See the full 6-axis simulation</a></p>
   </div>
 </section>
@@ -53,7 +60,7 @@
     <h2>Draw in a supersonic wind tunnel</h2>
     <p>This is a real flow solver, running in your browser right now. Draw anything into the flow and watch the shock waves form.</p>
   </div>
-  <div class="scene draw"><canvas aria-label="Wind tunnel, draw to add a solid shape"></canvas><div class="key"><span>0</span><i style="background:linear-gradient(90deg,#30123b,#4662d7 14%,#35abf8 28%,#1be5b5 42%,#74fe5d 56%,#c9ef34 70%,#fbb938 82%,#f56918 92%)"></i><span>Mach <span data-max>5.0</span></span></div><div class="hint"></div></div>
+  <div class="scene draw"><canvas aria-label="Wind tunnel, draw to add a solid shape"></canvas><div class="key"><span>0</span><i></i><span>Mach <span data-max>5.0</span></span></div><div class="hint"></div></div>
   <div class="controls">
     <div class="row"><button name="shape" value="inlet">My Mach 5 inlet</button><button name="shape" value="wedge">Wedge</button><button name="shape" value="disc">Ball</button><button name="shape" value="diamond">Diamond wing</button><button name="shape" value="own">Empty, I draw</button></div>
     <label class="slide">Speed of the air<output></output><input type="range" name="mach" min="1.5" max="6" value="5" step="0.1"></label>
@@ -74,7 +81,7 @@
     <label class="slide">Bend<output></output><input type="range" name="m" min="0" max="8" value="2" step="1"></label>
     <label class="slide">Where it bends most<output></output><input type="range" name="p" min="2" max="7" value="4" step="1"></label>
     <label class="slide">Thickness<output></output><input type="range" name="t" min="5" max="24" value="12" step="1"></label>
-    <dl class="facts"><dt>Name of this wing</dt><dd data-name></dd><dt>Lift coefficient</dt><dd data-cl></dd><dt>Fastest air</dt><dd data-cp></dd></dl>
+    <dl class="facts"><dt>Wing name</dt><dd data-name></dd><dt>Lift coefficient</dt><dd data-cl></dd><dt>Fastest air</dt><dd data-cp></dd></dl>
     <p data-note hidden>A real wing would soon stall at this angle. This method has no friction, so it cannot show that.</p>
     <p><a href="https://github.com/sewonzion86/airfoil-panel-method">See the method and its tests</a></p>
   </div>
@@ -111,14 +118,14 @@
 <section class="plain two" id="progress">
   <div>
     <h2>What I am working on</h2>
-    <p style="margin-top:14px;color:var(--soft)">Live from my GitHub issues. Open one to see the details or to give me advice.</p>
-    <div id="goals" style="margin-top:22px"><p><a href="https://github.com/issues?q=is%3Aissue+user%3Asewonzion86+label%3A%22next+step%22">See the open steps on GitHub</a></p></div>
+    <p>Live from my GitHub issues. Open one to see the details or to give me advice.</p>
+    <div id="goals"><p><a href="https://github.com/issues?q=is%3Aissue+user%3Asewonzion86+label%3A%22next+step%22">See the open steps on GitHub</a></p></div>
   </div>
   <div>
     <h2>Titan score board</h2>
-    <p style="margin-top:14px;color:var(--soft)">After a landing, press “Put me on the score board”. GitHub flies your landing again before it counts.</p>
+    <p>After a landing, press “Put me on the score board”. GitHub flies your landing again before it counts.</p>
     <table class="board" id="board"><thead><tr><th>Place</th><th>Pilot</th><th>Touchdown</th><th>Points</th></tr></thead><tbody></tbody></table>
-    <p style="margin-top:22px"><a href="https://github.com/sewonzion86/sewonzion86.github.io/issues/new/choose">Send an idea or report a problem</a></p>
+    <p><a href="https://github.com/sewonzion86/sewonzion86.github.io/issues/new/choose">Send an idea or report a problem</a></p>
   </div>
 </section>
 

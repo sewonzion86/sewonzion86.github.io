@@ -11,7 +11,7 @@ export const TITAN = {
   playLean: 18 * D, playTurn: 22 * D
 };
 const AREA = Math.PI * (TITAN.D / 2) ** 2;
-export const DT = 0.01, TICK = 0.02;
+export const DT = 0.01, TICK = 0.02, WIND = 2;
 export const KEY = { thrust: 1, left: 2, right: 4, fail: 8 };
 
 export const gravity = h => TITAN.GM / (TITAN.R + Math.max(h, 0)) ** 2;

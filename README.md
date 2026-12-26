@@ -19,7 +19,7 @@ A web page where you can fly, bend and take apart what I build. It runs in the b
 
 ## Titan score board
 
-Fly the lander on the page and press "Put me on the score board". This opens an issue with your flight code. GitHub then flies your landing again with the same physics, answers you and updates this table. Nobody can type in a score.
+Fly the lander on the page and press "Put me on the score board". This opens an issue with your flight code. GitHub then flies your landing again with the same physics, answers you and updates this table. Nobody can type in a score. A flight counts only in the wind of the page, and only for the pilot who flew it first.
 
 <!-- board -->
 | Place | Pilot | Touchdown | Points |
@@ -57,7 +57,7 @@ Then open `http://localhost:8000`. There is nothing to install or build.
 | `app/` | The scenes. Files that end in `-physics`, `-theory` or `-solver` hold the science |
 | `models/` | The CAD assemblies, with every part separate |
 | `tools/score.mjs` | Flies a landing again and updates the score board |
-| `test/` | Eleven checks against theory and the Python projects |
+| `test/` | Twelve checks against theory, the Python projects and cheating |
 
 The 3D view uses [three.js](https://threejs.org) (MIT licence). The typeface is [Barlow](https://github.com/jpt/barlow) (Open Font License).
 

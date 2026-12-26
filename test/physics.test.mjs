@@ -25,23 +25,38 @@ test("gravity and falling speed on Titan", () => {
   near(v, 29.2, 0.4, "terminal speed");
 });
 
-test("a flight code gives the same landing again", () => {
-  const sim = titan.start({ windScale: 2 }), log = [];
+function pilot(windScale) {
+  const sim = titan.start({ windScale }), log = [];
   let keys = 0;
   while (!sim.done) {
-    const [x, h, u, v] = sim.s, want = -Math.max(1, h * 0.07);
+    const [x, h, u, v] = sim.s, want = -Math.max(1, h * 0.065);
     keys = (v < want ? 1 : 0) | (-x * 0.06 - u > 0.4 ? 4 : -x * 0.06 - u < -0.4 ? 2 : 0);
     if (!log.length || log[log.length - 1][1] !== keys) log.push([sim.tick, keys]);
     titan.step(sim, keys);
   }
-  const code = titan.encode(log, 2);
-  assert.deepEqual(titan.replay(code), titan.judge(sim));
+  return { log, code: titan.encode(log, windScale), landing: titan.judge(sim) };
+}
+
+test("a flight code gives the same landing again", () => {
+  const { code, landing } = pilot(titan.WIND);
+  assert.deepEqual(titan.replay(code), landing);
   assert.equal(titan.replay("T1-2-hello world"), null);
 });
 
 test("the score board keeps the best landing and refuses nonsense", () => {
   const bad = add([], "someone", "rm -rf"), crash = add([], "someone", "T1-2-0_0");
   assert.equal(bad.board.length, 0); assert.equal(crash.board.length, 0);
+});
+
+test("the score board refuses another wind and a copied flight", () => {
+  const own = pilot(titan.WIND), calm = pilot(0), first = add([], "first", own.code);
+  assert.ok(own.landing.whole && calm.landing.whole);
+  assert.equal(first.board.length, 1);
+  assert.equal(add([], "cheat", calm.code).board.length, 0);
+  const [start, ...rest] = own.log, padded = titan.encode([start, [start[0] + 1, start[1]], ...rest], titan.WIND);
+  assert.notEqual(padded, own.code);
+  for (const code of [own.code, padded]) assert.equal(add(first.board, "cheat", code, first.flown).board.length, 1);
+  assert.equal(add(first.board, "first", own.code, first.flown).board.length, 1);
 });
 
 test("rocket: height, sinking speed and what the steering does", () => {
